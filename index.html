@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Car Finder Pro</title>
@@ -11,1212 +11,1138 @@
 
 *{
     box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
 body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#080b12;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#050b12;
     color:white;
 }
 
 header{
-    background:linear-gradient(135deg,#111827,#1e3a8a);
-    padding:30px 15px;
-    text-align:center;
-}
-
-header h1{
-    margin:0;
-    font-size:32px;
-}
-
-header p{
-    color:#cbd5e1;
-}
-
-.search{
+    height:70px;
     display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    padding:20px;
-    justify-content:center;
-    background:#111827;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5%;
+    background:rgba(3,8,14,.94);
+    border-bottom:1px solid rgba(255,255,255,.15);
+    position:sticky;
+    top:0;
+    z-index:100;
 }
 
-.search input{
-    width:300px;
-    max-width:90%;
-    padding:14px;
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#1478ff;
+}
+
+nav{
+    display:flex;
+    gap:28px;
+}
+
+nav a{
+    color:#ddd;
+    text-decoration:none;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#2387ff;
+}
+
+.buyTop{
+    background:linear-gradient(90deg,#0969ff,#8d20dc);
+    padding:13px 22px;
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.hero{
+    min-height:650px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+
+    background:
+        linear-gradient(90deg,
+        rgba(2,7,12,.97) 0%,
+        rgba(2,7,12,.82) 35%,
+        rgba(2,7,12,.35) 65%,
+        rgba(2,7,12,.55) 100%),
+        url("bugatti.png");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.heroContent{
+    width:92%;
+    max-width:1400px;
+    margin:auto;
+    padding:60px 0;
+}
+
+.hero h1{
+    font-size:68px;
+    line-height:.95;
+    max-width:600px;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:#1779ff;
+}
+
+.hero p{
+    font-size:20px;
+    color:#ddd;
+    max-width:520px;
+    line-height:1.5;
+    margin-bottom:35px;
+}
+
+.features{
+    display:flex;
+    gap:45px;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+}
+
+.feature{
+    min-width:120px;
+}
+
+.featureIcon{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#1478ff;
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.feature h3{
+    font-size:15px;
+}
+
+.feature p{
+    font-size:12px;
+    margin:3px 0;
+    color:#aaa;
+}
+
+.searchBox{
+    max-width:720px;
+    display:flex;
+    background:rgba(8,18,28,.9);
+    border:1px solid rgba(255,255,255,.25);
     border-radius:10px;
-    border:none;
+    padding:7px;
+}
+
+.searchBox input{
+    flex:1;
+    background:none;
+    border:0;
+    outline:none;
+    color:white;
+    padding:15px;
     font-size:16px;
 }
 
-button{
-    border:none;
-    padding:13px 18px;
-    border-radius:9px;
-    background:#2563eb;
+.searchBox button{
+    border:0;
+    background:#0878ff;
     color:white;
+    padding:0 25px;
+    border-radius:7px;
     font-weight:bold;
     cursor:pointer;
 }
 
-button:hover{
-    opacity:.8;
+.container{
+    width:92%;
+    max-width:1400px;
+    margin:auto;
 }
 
-.compare{
-    background:#9333ea;
+.section{
+    padding:45px 0;
 }
 
-.web{
-    text-align:center;
-    padding:15px;
-    background:#0f172a;
+.sectionTitle{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
 }
 
-.web button{
-    margin:5px;
-    background:#334155;
+.sectionTitle h2{
+    font-size:24px;
+}
+
+.viewAll{
+    color:#2387ff;
+    cursor:pointer;
 }
 
 .categories{
-    text-align:center;
-    padding:15px;
-}
-
-.categories button{
-    margin:5px;
-    background:#1e293b;
-}
-
-.container{
-    max-width:900px;
-    margin:auto;
-    padding:20px;
-}
-
-.card{
-    background:#111827;
-    border-radius:18px;
-    overflow:hidden;
-    box-shadow:0 10px 30px rgba(0,0,0,.4);
-    margin-bottom:20px;
-}
-
-.car-image{
-    width:100%;
-    max-height:450px;
-    object-fit:cover;
-    display:block;
-}
-
-.car-info{
-    padding:20px;
-}
-
-.car-info h2{
-    margin-top:0;
-    font-size:28px;
-}
-
-.specs{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:10px;
-    margin-top:20px;
+    grid-template-columns:repeat(5,1fr);
+    gap:14px;
+}
+
+.category{
+    min-height:120px;
+    padding:25px;
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:10px;
+    background:rgba(12,25,37,.85);
+    cursor:pointer;
+    transition:.25s;
+}
+
+.category:hover{
+    transform:translateY(-5px);
+    border-color:#1680ff;
+}
+
+.category h3{
+    margin-top:15px;
+}
+
+.category p{
+    color:#999;
+    margin-top:5px;
+    font-size:13px;
+}
+
+.cars{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+}
+
+.car{
+    background:#0b1621;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:10px;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.car:hover{
+    transform:translateY(-5px);
+    border-color:#167cff;
+}
+
+.carImage{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    background:#111;
+}
+
+.carInfo{
+    padding:16px;
+}
+
+.carInfo h3{
+    margin-bottom:7px;
 }
 
 .spec{
-    background:#1e293b;
-    padding:15px;
-    border-radius:10px;
+    color:#aaa;
+    font-size:13px;
+    margin-bottom:10px;
 }
 
-.spec b{
-    display:block;
-    color:#93c5fd;
-    margin-bottom:5px;
+.price{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
 
-.buy{
-    margin-top:25px;
-    padding:20px;
-    border-radius:15px;
-    background:linear-gradient(135deg,#14532d,#166534);
-}
-
-.buy h3{
-    margin-top:0;
-    font-size:22px;
-}
-
-.buy p{
-    color:#d1fae5;
-}
-
-.buy button{
-    margin:5px;
-    background:#16a34a;
-}
-
-.buy .google{
-    background:#2563eb;
-}
-
-.buy .beforward{
-    background:#dc2626;
-}
-
-.buy .local{
-    background:#0891b2;
-}
-
-.online{
-    background:#111827;
-    padding:25px;
-    border-radius:15px;
-    text-align:center;
-}
-
-.online button{
-    margin:6px;
+.price strong{
+    background:#0878ff;
+    padding:9px 12px;
+    border-radius:6px;
 }
 
 .favorite{
-    background:#f59e0b;
+    background:none;
+    border:1px solid #555;
+    color:white;
+    border-radius:6px;
+    padding:7px 10px;
+    cursor:pointer;
 }
 
-.loading{
-    text-align:center;
+.favorite.active{
+    background:#e52550;
+    border-color:#e52550;
+}
+
+.buyPanel{
+    margin-top:45px;
     padding:30px;
-    color:#93c5fd;
+    border-radius:12px;
+    background:rgba(11,23,34,.95);
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.buyPanel h2{
+    margin-bottom:8px;
+}
+
+.buyPanel p{
+    color:#aaa;
+    margin-bottom:20px;
+}
+
+.buyButtons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.buyButton{
+    display:block;
+    text-decoration:none;
+    color:white;
+    padding:17px;
+    border-radius:8px;
+    background:#142432;
+    border:1px solid #304454;
+    text-align:center;
+    transition:.2s;
+}
+
+.buyButton:hover{
+    background:#0878ff;
+    border-color:#0878ff;
+}
+
+.stats{
+    margin:45px 0;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    background:#0b1722;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:12px;
+}
+
+.stat{
+    padding:25px;
+    text-align:center;
+    border-right:1px solid rgba(255,255,255,.1);
+}
+
+.stat:last-child{
+    border-right:0;
+}
+
+.stat strong{
+    display:block;
+    font-size:22px;
+    margin-bottom:5px;
+}
+
+.stat span{
+    color:#999;
+    font-size:13px;
+}
+
+#results{
+    display:none;
+}
+
+.resultBox{
+    margin-top:25px;
+    padding:25px;
+    background:#0c1925;
+    border:1px solid #23445f;
+    border-radius:10px;
+}
+
+.resultBox h2{
+    margin-bottom:10px;
+}
+
+.resultButtons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:18px;
+}
+
+.resultButtons a{
+    text-decoration:none;
+    color:white;
+    background:#146fe8;
+    padding:12px 18px;
+    border-radius:7px;
 }
 
 footer{
+    margin-top:50px;
+    padding:35px;
     text-align:center;
-    padding:30px;
-    color:#64748b;
+    color:#777;
+    border-top:1px solid rgba(255,255,255,.1);
+}
+
+@media(max-width:1000px){
+
+    .cars{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .categories{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .buyButtons{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stats{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+}
+
+@media(max-width:650px){
+
+    header{
+        padding:0 4%;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .buyTop{
+        padding:10px 12px;
+        font-size:11px;
+    }
+
+    .hero{
+        min-height:700px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .features{
+        gap:20px;
+    }
+
+    .searchBox{
+        flex-direction:column;
+        gap:7px;
+    }
+
+    .searchBox button{
+        height:48px;
+    }
+
+    .cars{
+        grid-template-columns:1fr;
+    }
+
+    .categories{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .buyButtons{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
 }
 
 </style>
-
 </head>
 
 <body>
 
 <header>
 
-<h1>SAEED CAR WORLD PRO</h1>
+<div class="logo">
+CAR <span>FINDER</span> PRO
+</div>
 
-<p>Search cars, compare specifications and find cars for sale</p>
+<nav>
+<a href="#home">HOME</a>
+<a href="#search">SEARCH</a>
+<a href="#categories">CATEGORIES</a>
+<a href="#compare">COMPARE</a>
+<a href="#favorites">FAVORITES</a>
+</nav>
+
+<a class="buyTop"
+href="https://www.beforward.jp/"
+target="_blank">
+BUY CARS ONLINE
+</a>
 
 </header>
 
 
-<div class="search">
+<section class="hero" id="home">
+
+<div class="heroContent">
+
+<h1>
+FIND YOUR<br>
+DREAM <span>CAR</span>
+</h1>
+
+<p>
+Search, compare and find the best cars
+from around the world.
+</p>
+
+<div class="features">
+
+<div class="feature">
+<div class="featureIcon">S</div>
+<h3>Smart Search</h3>
+<p>Find any car</p>
+</div>
+
+<div class="feature">
+<div class="featureIcon">C</div>
+<h3>Compare</h3>
+<p>Compare cars</p>
+</div>
+
+<div class="feature">
+<div class="featureIcon">F</div>
+<h3>Favorites</h3>
+<p>Save your cars</p>
+</div>
+
+<div class="feature">
+<div class="featureIcon">B</div>
+<h3>Buy Online</h3>
+<p>Find the best deals</p>
+</div>
+
+</div>
+
+<div class="searchBox" id="search">
 
 <input
-id="search"
-placeholder="Type any car name..."
+id="searchInput"
+type="text"
+placeholder="Search any car, for example Toyota Supra, BMW M3, GT-R..."
 >
 
 <button onclick="searchCar()">
 SEARCH CAR
 </button>
 
-<button onclick="showFavorites()">
-MY FAVORITES
-</button>
+</div>
 
-<button class="compare" onclick="compareCars()">
-COMPARE CARS
-</button>
+<div id="results"></div>
 
 </div>
 
+</section>
 
-<div class="web">
 
-<button onclick="googleSearch()">GOOGLE</button>
+<main class="container">
 
-<button onclick="bingSearch()">BING</button>
 
-<button onclick="duckSearch()">DUCKDUCKGO</button>
+<section class="section" id="categories">
 
-<button onclick="wikiSearch()">WIKIPEDIA</button>
-
-<button onclick="imageSearch()">PICTURES</button>
-
+<div class="sectionTitle">
+<h2>BROWSE CATEGORIES</h2>
 </div>
-
 
 <div class="categories">
 
-<button onclick="showCategory('all')">
-ALL
-</button>
+<div class="category" onclick="filterCars('Sports')">
+<h3>Sports Cars</h3>
+<p>High performance</p>
+</div>
 
-<button onclick="showCategory('sports')">
-SPORTS
-</button>
+<div class="category" onclick="filterCars('Supercar')">
+<h3>Supercars</h3>
+<p>Ultimate machines</p>
+</div>
 
-<button onclick="showCategory('supercar')">
-SUPERCARS
-</button>
+<div class="category" onclick="filterCars('SUV')">
+<h3>SUVs</h3>
+<p>Power and space</p>
+</div>
 
-<button onclick="showCategory('suv')">
-SUV
-</button>
+<div class="category" onclick="filterCars('Luxury')">
+<h3>Luxury Cars</h3>
+<p>Premium comfort</p>
+</div>
+
+<div class="category" onclick="filterCars('Pickup')">
+<h3>Pickup Trucks</h3>
+<p>Built tough</p>
+</div>
 
 </div>
 
+</section>
 
-<div class="container">
 
-<div id="result"></div>
+<section class="section">
+
+<div class="sectionTitle">
+<h2>FEATURED CARS</h2>
+<span class="viewAll" onclick="showAll()">VIEW ALL</span>
+</div>
+
+<div class="cars" id="carList"></div>
+
+</section>
+
+
+<section class="buyPanel">
+
+<h2>FIND CARS FOR SALE</h2>
+
+<p>
+Search for this car on trusted car websites.
+</p>
+
+<div class="buyButtons">
+
+<a
+class="buyButton"
+href="https://www.beforward.jp/"
+target="_blank">
+BE FORWARD
+</a>
+
+<a
+class="buyButton"
+href="https://www.caryanga.com/"
+target="_blank">
+CARYANGA
+</a>
+
+<a
+class="buyButton"
+href="https://www.usedcars.co.mw/cars-for-sale"
+target="_blank">
+USEDCARS.MW
+</a>
+
+<a
+class="buyButton"
+href="https://www.google.com/search?q=cars+for+sale+Malawi"
+target="_blank">
+FIND IN MALAWI
+</a>
 
 </div>
+
+</section>
+
+
+<section class="stats">
+
+<div class="stat">
+<strong>1000+</strong>
+<span>Cars to explore</span>
+</div>
+
+<div class="stat">
+<strong>Global</strong>
+<span>Search worldwide</span>
+</div>
+
+<div class="stat">
+<strong>Compare</strong>
+<span>Cars easily</span>
+</div>
+
+<div class="stat">
+<strong>Buy</strong>
+<span>Find sellers</span>
+</div>
+
+<div class="stat">
+<strong>Updated</strong>
+<span>Car information</span>
+</div>
+
+</section>
+
+</main>
 
 
 <footer>
 
-SAEED CAR FINDER PRO 2026.
-Find your dream car.
+CAR FINDER PRO<br><br>
+Search. Compare. Find your dream car.
 
 </footer>
 
 
 <script>
 
-
 const cars = [
 
 {
 name:"Toyota GR Supra",
-aliases:["supra","toyota supra","gr supra"],
-wiki:"Toyota Supra",
-category:"sports",
-year:"2024",
-engine:"3.0L Turbo Inline-6",
+category:"Sports",
+year:2024,
+engine:"3.0L Turbo I6",
 power:"382 hp",
-zero:"4.1 seconds",
-top:"250 km/h",
-drive:"Rear Wheel Drive",
-price:"$55,000"
+speed:"250 km/h",
+zero:"4.1 sec",
+price:"$55,000",
+wiki:"Toyota GR Supra"
 },
 
 {
 name:"Nissan GT-R",
-aliases:["gtr","gt-r","nissan gtr"],
-wiki:"Nissan GT-R",
-category:"sports",
-year:"2024",
+category:"Sports",
+year:2023,
 engine:"3.8L Twin Turbo V6",
 power:"565 hp",
-zero:"2.9 seconds",
-top:"315 km/h",
-drive:"All Wheel Drive",
-price:"$120,000"
+speed:"315 km/h",
+zero:"2.9 sec",
+price:"$120,000",
+wiki:"Nissan GT-R"
 },
 
 {
 name:"BMW M3",
-aliases:["m3","bmw m3"],
-wiki:"BMW M3",
-category:"sports",
-year:"2024",
-engine:"3.0L Twin Turbo Inline-6",
+category:"Sports",
+year:2024,
+engine:"3.0L Twin Turbo I6",
 power:"473 hp",
-zero:"4.1 seconds",
-top:"250 km/h",
-drive:"Rear Wheel Drive",
-price:"$76,000"
-},
-
-{
-name:"Ford Mustang",
-aliases:["mustang","ford mustang"],
-wiki:"Ford Mustang",
-category:"sports",
-year:"2024",
-engine:"5.0L V8",
-power:"480 hp",
-zero:"4.2 seconds",
-top:"250 km/h",
-drive:"Rear Wheel Drive",
-price:"$43,000"
+speed:"250 km/h",
+zero:"4.1 sec",
+price:"$76,000",
+wiki:"BMW M3"
 },
 
 {
 name:"Lamborghini Aventador",
-aliases:["aventador","lamborghini aventador"],
-wiki:"Lamborghini Aventador",
-category:"supercar",
-year:"2022",
+category:"Supercar",
+year:2022,
 engine:"6.5L V12",
 power:"769 hp",
-zero:"2.8 seconds",
-top:"355 km/h",
-drive:"All Wheel Drive",
-price:"$500,000"
+speed:"350 km/h",
+zero:"2.8 sec",
+price:"$500,000",
+wiki:"Lamborghini Aventador"
 },
 
 {
 name:"Ferrari 488",
-aliases:["488","ferrari 488"],
-wiki:"Ferrari 488",
-category:"supercar",
-year:"2020",
+category:"Supercar",
+year:2020,
 engine:"3.9L Twin Turbo V8",
 power:"661 hp",
-zero:"3.0 seconds",
-top:"340 km/h",
-drive:"Rear Wheel Drive",
-price:"$330,000"
+speed:"330 km/h",
+zero:"3.0 sec",
+price:"$300,000",
+wiki:"Ferrari 488"
 },
 
 {
 name:"Audi R8",
-aliases:["r8","audi r8"],
-wiki:"Audi R8",
-category:"supercar",
-year:"2024",
+category:"Supercar",
+year:2023,
 engine:"5.2L V10",
 power:"602 hp",
-zero:"3.1 seconds",
-top:"331 km/h",
-drive:"All Wheel Drive",
-price:"$158,000"
+speed:"331 km/h",
+zero:"3.1 sec",
+price:"$170,000",
+wiki:"Audi R8"
 },
 
 {
 name:"Porsche 911",
-aliases:["911","porsche 911"],
-wiki:"Porsche 911",
-category:"sports",
-year:"2024",
-engine:"3.0L Twin Turbo Flat-6",
+category:"Sports",
+year:2024,
+engine:"3.0L Twin Turbo",
 power:"443 hp",
-zero:"3.5 seconds",
-top:"293 km/h",
-drive:"Rear Wheel Drive",
-price:"$116,000"
-},
-
-{
-name:"Mercedes-AMG GT",
-aliases:["amg gt","mercedes amg gt"],
-wiki:"Mercedes-AMG GT",
-category:"sports",
-year:"2024",
-engine:"4.0L Twin Turbo V8",
-power:"577 hp",
-zero:"3.1 seconds",
-top:"315 km/h",
-drive:"All Wheel Drive",
-price:"$136,000"
-},
-
-{
-name:"Chevrolet Camaro",
-aliases:["camaro","chevy camaro"],
-wiki:"Chevrolet Camaro",
-category:"sports",
-year:"2024",
-engine:"6.2L V8",
-power:"455 hp",
-zero:"4.0 seconds",
-top:"290 km/h",
-drive:"Rear Wheel Drive",
-price:"$32,000"
+speed:"293 km/h",
+zero:"3.5 sec",
+price:"$120,000",
+wiki:"Porsche 911"
 },
 
 {
 name:"Toyota Land Cruiser",
-aliases:["land cruiser","landcruiser","toyota land cruiser"],
-wiki:"Toyota Land Cruiser",
-category:"suv",
-year:"2024",
+category:"SUV",
+year:2024,
 engine:"3.5L Twin Turbo V6",
 power:"409 hp",
-zero:"6.7 seconds",
-top:"210 km/h",
-drive:"Four Wheel Drive",
-price:"$55,000"
+speed:"210 km/h",
+zero:"6.7 sec",
+price:"$85,000",
+wiki:"Toyota Land Cruiser"
 },
 
 {
 name:"Range Rover",
-aliases:["range rover","land rover range rover"],
-wiki:"Range Rover",
-category:"suv",
-year:"2024",
+category:"Luxury",
+year:2024,
 engine:"4.4L Twin Turbo V8",
 power:"523 hp",
-zero:"4.6 seconds",
-top:"250 km/h",
-drive:"All Wheel Drive",
-price:"$107,000"
+speed:"250 km/h",
+zero:"4.6 sec",
+price:"$110,000",
+wiki:"Range Rover"
+},
+
+{
+name:"Ford Mustang",
+category:"Sports",
+year:2024,
+engine:"5.0L V8",
+power:"480 hp",
+speed:"250 km/h",
+zero:"4.2 sec",
+price:"$45,000",
+wiki:"Ford Mustang"
+},
+
+{
+name:"Mercedes-AMG GT",
+category:"Luxury",
+year:2024,
+engine:"4.0L Twin Turbo V8",
+power:"577 hp",
+speed:"315 km/h",
+zero:"3.2 sec",
+price:"$140,000",
+wiki:"Mercedes-AMG GT"
+},
+
+{
+name:"Chevrolet Camaro",
+category:"Sports",
+year:2023,
+engine:"6.2L V8",
+power:"455 hp",
+speed:"290 km/h",
+zero:"4.0 sec",
+price:"$42,000",
+wiki:"Chevrolet Camaro"
 }
 
 ];
 
 
-function getInput(){
+function getImage(car){
 
-return document.getElementById("search").value.trim();
-
-}
-
-
-function findCar(text){
-
-let q=text.toLowerCase();
-
-for(let car of cars){
-
-if(car.name.toLowerCase()===q)
-return car;
-
-for(let alias of car.aliases){
-
-if(alias.toLowerCase()===q)
-return car;
-
-}
-
-}
-
-return null;
-
-}
-
-
-async function getImage(car){
-
-try{
-
-let url=
-"https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&pithumbsize=1000&titles="
+return "https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&pithumbsize=900&titles="
 +
 encodeURIComponent(car.wiki)
 +
 "&origin=*";
 
-let response=await fetch(url);
+}
+
+
+async function loadImage(car){
+
+try{
+
+let response=await fetch(getImage(car));
 
 let data=await response.json();
 
 let pages=data.query.pages;
 
-for(let id in pages){
+let page=Object.values(pages)[0];
 
-if(pages[id].thumbnail)
-return pages[id].thumbnail.source;
-
+if(page.thumbnail){
+return page.thumbnail.source;
 }
 
-}
-
-catch(error){
-
-console.log(error);
-
-}
+}catch(e){}
 
 return "";
 
 }
 
 
-async function displayCar(car){
+async function displayCars(list){
 
-let result=document.getElementById("result");
+const box=document.getElementById("carList");
 
-result.innerHTML=
+box.innerHTML="";
 
-`
-<div class="card">
+for(let i=0;i<list.length;i++){
 
-<div class="loading">
-Loading car image...
-</div>
+let car=list[i];
 
-<div class="car-info">
+let image=await loadImage(car);
 
-<h2>${car.name}</h2>
+let div=document.createElement("div");
 
-<div class="specs">
+div.className="car";
 
-<div class="spec">
-<b>YEAR</b>
-${car.year}
-</div>
+div.innerHTML=`
 
-<div class="spec">
-<b>ENGINE</b>
-${car.engine}
-</div>
+<img class="carImage"
+src="${image}"
+alt="${car.name}">
+
+<div class="carInfo">
+
+<h3>${car.name}</h3>
 
 <div class="spec">
-<b>POWER</b>
-${car.power}
+${car.engine} | ${car.power}
 </div>
 
 <div class="spec">
-<b>0-100 KM/H</b>
-${car.zero}
+0-100 km/h: ${car.zero}
 </div>
 
-<div class="spec">
-<b>TOP SPEED</b>
-${car.top}
-</div>
+<div class="price">
 
-<div class="spec">
-<b>DRIVE</b>
-${car.drive}
-</div>
-
-<div class="spec">
-<b>PRICE</b>
-${car.price}
-</div>
-
-</div>
-
-<br>
-
-<button class="favorite"
-onclick="addFavorite('${car.name}')">
-ADD TO FAVORITES
-</button>
+<strong>${car.price}</strong>
 
 <button
-onclick="googleSearchFor('${car.name}')">
-SEARCH WEB
-</button>
-
-<button
-onclick="imageSearchFor('${car.name}')">
-MORE PICTURES
-</button>
-
-
-<div class="buy">
-
-<h3>FIND THIS CAR FOR SALE</h3>
-
-<p>
-Search for ${car.name} on vehicle marketplaces.
-</p>
-
-<button class="google"
-onclick="buySearch('${car.name}')">
-SEARCH FOR SALE
-</button>
-
-<button class="beforward"
-onclick="beForwardSearch('${car.name}')">
-BE FORWARD
-</button>
-
-<button class="local"
-onclick="malawiSearch('${car.name}')">
-FIND IN MALAWI
-</button>
-
-<button
-onclick="caryangaSearch('${car.name}')">
-CARYANGA
-</button>
-
-<button
-onclick="usedCarsSearch('${car.name}')">
-USEDCARS
+class="favorite"
+onclick="favoriteCar('${car.name}',this)">
+FAVORITE
 </button>
 
 </div>
 
 </div>
 
-</div>
 `;
 
-
-let image=await getImage(car);
-
-let card=result.querySelector(".card");
-
-if(image){
-
-card.insertAdjacentHTML(
-"afterbegin",
-`<img class="car-image" src="${image}">`
-);
-
-}
-
-else{
-
-card.querySelector(".loading").innerHTML=
-"Image unavailable";
+box.appendChild(div);
 
 }
 
 }
 
 
-function searchCar(){
+function showAll(){
 
-let name=getInput();
-
-if(!name){
-
-alert("Type a car name first.");
-
-return;
-
-}
-
-let car=findCar(name);
-
-if(car){
-
-displayCar(car);
-
-}
-
-else{
-
-showOnlineSearch(name);
-
-}
+displayCars(cars);
 
 }
 
 
-function showOnlineSearch(name){
+function filterCars(category){
 
-document.getElementById("result").innerHTML=
+let filtered=cars.filter(function(car){
 
-`
-<div class="online">
+return car.category===category;
 
-<h2>${name}</h2>
+});
 
-<p>
-This car is not in the built-in database.
-</p>
+displayCars(filtered);
 
-<p>
-Search the internet for information about it.
-</p>
-
-<button onclick="googleSearchFor('${name}')">
-GOOGLE
-</button>
-
-<button onclick="bingSearchFor('${name}')">
-BING
-</button>
-
-<button onclick="duckSearchFor('${name}')">
-DUCKDUCKGO
-</button>
-
-<button onclick="wikiSearchFor('${name}')">
-WIKIPEDIA
-</button>
-
-<button onclick="imageSearchFor('${name}')">
-PICTURES
-</button>
-
-<br><br>
-
-<div class="buy">
-
-<h3>FIND THIS CAR FOR SALE</h3>
-
-<button class="google"
-onclick="buySearch('${name}')">
-SEARCH FOR SALE
-</button>
-
-<button class="beforward"
-onclick="beForwardSearch('${name}')">
-BE FORWARD
-</button>
-
-<button class="local"
-onclick="malawiSearch('${name}')">
-FIND IN MALAWI
-</button>
-
-</div>
-
-</div>
-`;
+window.scrollTo({
+top:document.getElementById("carList").offsetTop-100,
+behavior:"smooth"
+});
 
 }
 
 
-function googleSearchFor(name){
-
-window.open(
-"https://www.google.com/search?q="+
-encodeURIComponent(name+" car"),
-"_blank"
-);
-
-}
-
-
-function bingSearchFor(name){
-
-window.open(
-"https://www.bing.com/search?q="+
-encodeURIComponent(name+" car"),
-"_blank"
-);
-
-}
-
-
-function duckSearchFor(name){
-
-window.open(
-"https://duckduckgo.com/?q="+
-encodeURIComponent(name+" car"),
-"_blank"
-);
-
-}
-
-
-function wikiSearchFor(name){
-
-window.open(
-"https://en.wikipedia.org/wiki/Special:Search?search="+
-encodeURIComponent(name),
-"_blank"
-);
-
-}
-
-
-function imageSearchFor(name){
-
-window.open(
-"https://www.google.com/search?tbm=isch&q="+
-encodeURIComponent(name+" car"),
-"_blank"
-);
-
-}
-
-
-function googleSearch(){
-
-let name=getInput();
-
-if(!name){
-
-window.open(
-"https://www.google.com/search?q=cars",
-"_blank"
-);
-
-return;
-
-}
-
-googleSearchFor(name);
-
-}
-
-
-function bingSearch(){
-
-let name=getInput();
-
-if(!name) name="cars";
-
-bingSearchFor(name);
-
-}
-
-
-function duckSearch(){
-
-let name=getInput();
-
-if(!name) name="cars";
-
-duckSearchFor(name);
-
-}
-
-
-function wikiSearch(){
-
-let name=getInput();
-
-if(!name) name="cars";
-
-wikiSearchFor(name);
-
-}
-
-
-function imageSearch(){
-
-let name=getInput();
-
-if(!name) name="cars";
-
-imageSearchFor(name);
-
-}
-
-
-/* BUY SEARCH */
-
-function buySearch(name){
-
-window.open(
-"https://www.google.com/search?q="+
-encodeURIComponent(
-name+" for sale in Malawi"
-),
-"_blank"
-);
-
-}
-
-
-/* BE FORWARD */
-
-function beForwardSearch(name){
-
-window.open(
-"https://www.beforward.jp/?keyword="+
-encodeURIComponent(name),
-"_blank"
-);
-
-}
-
-
-/* MALAWI SEARCH */
-
-function malawiSearch(name){
-
-window.open(
-"https://www.google.com/search?q="+
-encodeURIComponent(
-name+" for sale Malawi"
-),
-"_blank"
-);
-
-}
-
-
-/* CARYANGA */
-
-function caryangaSearch(name){
-
-window.open(
-"https://www.google.com/search?q="+
-encodeURIComponent(
-name+" for sale site:caryanga.com"
-),
-"_blank"
-);
-
-}
-
-
-/* USEDCARS */
-
-function usedCarsSearch(name){
-
-window.open(
-"https://www.google.com/search?q="+
-encodeURIComponent(
-name+" for sale site:usedcars.co.mw"
-),
-"_blank"
-);
-
-}
-
-
-/* FAVORITES */
-
-function addFavorite(name){
+function favoriteCar(name,button){
 
 let favorites=
-JSON.parse(
-localStorage.getItem("favorites") || "[]"
-);
+JSON.parse(localStorage.getItem("favorites")||"[]");
 
-if(!favorites.includes(name)){
+if(favorites.includes(name)){
+
+favorites=favorites.filter(x=>x!==name);
+
+button.classList.remove("active");
+
+}else{
 
 favorites.push(name);
+
+button.classList.add("active");
+
+}
 
 localStorage.setItem(
 "favorites",
 JSON.stringify(favorites)
 );
 
-alert(
-name+" added to favorites"
-);
-
-}
-
-else{
-
-alert(
-name+" is already in favorites."
-);
-
-}
-
 }
 
 
-function showFavorites(){
+function searchCar(){
 
-let favorites=
-JSON.parse(
-localStorage.getItem("favorites") || "[]"
-);
+let input=
+document.getElementById("searchInput")
+.value
+.trim();
 
-let result=
-document.getElementById("result");
+if(!input){
 
-if(favorites.length===0){
-
-result.innerHTML=
-`
-<div class="online">
-
-<h2>MY FAVORITES</h2>
-
-<p>
-You haven't saved any cars yet.
-</p>
-
-</div>
-`;
+alert("Please enter a car name.");
 
 return;
 
 }
 
-let html=
-`
-<div class="online">
+let found=cars.find(function(car){
 
-<h2>MY FAVORITES</h2>
-`;
+return car.name.toLowerCase()
+.includes(input.toLowerCase());
 
-for(let name of favorites){
+});
 
-html+=
-`
-<button onclick="searchFavorite('${name}')">
-${name}
-</button>
-`;
+let results=
+document.getElementById("results");
 
-}
+results.style.display="block";
 
-html+=`</div>`;
+if(found){
 
-result.innerHTML=html;
+results.innerHTML=`
 
-}
+<div class="resultBox">
 
-
-function searchFavorite(name){
-
-let car=findCar(name);
-
-if(car)
-displayCar(car);
-
-}
-
-
-/* CATEGORIES */
-
-function showCategory(category){
-
-let result=
-document.getElementById("result");
-
-let selected;
-
-if(category==="all"){
-
-selected=cars;
-
-}
-
-else{
-
-selected=
-cars.filter(
-car=>car.category===category
-);
-
-}
-
-let html="";
-
-for(let car of selected){
-
-html+=
-`
-<div class="card">
-
-<div class="car-info">
-
-<h2>${car.name}</h2>
+<h2>${found.name}</h2>
 
 <p>
-${car.engine} | ${car.power}
+${found.year} |
+${found.engine} |
+${found.power} |
+0-100 km/h: ${found.zero} |
+Top speed: ${found.speed}
 </p>
 
-<button onclick="displayCar(findCar('${car.name}'))">
-VIEW DETAILS
-</button>
+<div class="resultButtons">
+
+<a target="_blank"
+href="https://www.google.com/search?q=${encodeURIComponent(found.name+" for sale")}">
+SEARCH GOOGLE
+</a>
+
+<a target="_blank"
+href="https://www.beforward.jp/">
+BE FORWARD
+</a>
+
+<a target="_blank"
+href="https://www.caryanga.com/">
+CARYANGA
+</a>
+
+<a target="_blank"
+href="https://www.usedcars.co.mw/cars-for-sale">
+USEDCARS.MW
+</a>
 
 </div>
 
 </div>
+
+`;
+
+}else{
+
+let query=encodeURIComponent(input);
+
+results.innerHTML=`
+
+<div class="resultBox">
+
+<h2>Searching for ${input}</h2>
+
+<p>
+This car is not in our featured database.
+Search the internet for more information.
+</p>
+
+<div class="resultButtons">
+
+<a target="_blank"
+href="https://www.google.com/search?q=${query}">
+GOOGLE
+</a>
+
+<a target="_blank"
+href="https://www.bing.com/search?q=${query}">
+BING
+</a>
+
+<a target="_blank"
+href="https://duckduckgo.com/?q=${query}">
+DUCKDUCKGO
+</a>
+
+<a target="_blank"
+href="https://en.wikipedia.org/wiki/Special:Search?search=${query}">
+WIKIPEDIA
+</a>
+
+<a target="_blank"
+href="https://www.google.com/search?tbm=isch&q=${query}">
+PICTURES
+</a>
+
+<a target="_blank"
+href="https://www.beforward.jp/">
+BE FORWARD
+</a>
+
+<a target="_blank"
+href="https://www.google.com/search?q=${query}+for+sale+Malawi">
+FIND IN MALAWI
+</a>
+
+</div>
+
+</div>
+
 `;
 
 }
 
-result.innerHTML=html;
-
 }
 
 
-/* COMPARE */
-
-function compareCars(){
-
-let first=
-prompt(
-"Enter first car name:"
-);
-
-if(!first) return;
-
-let second=
-prompt(
-"Enter second car name:"
-);
-
-if(!second) return;
-
-let car1=findCar(first);
-
-let car2=findCar(second);
-
-if(!car1 || !car2){
-
-alert(
-"One or both cars are not in the database."
-);
-
-return;
-
-}
-
-document.getElementById("result").innerHTML=
-
-`
-<div class="card">
-
-<div class="car-info">
-
-<h2>CAR COMPARISON</h2>
-
-<div class="specs">
-
-<div class="spec">
-<b>CAR 1</b>
-${car1.name}
-</div>
-
-<div class="spec">
-<b>CAR 2</b>
-${car2.name}
-</div>
-
-<div class="spec">
-<b>ENGINE</b>
-${car1.engine}
-<br><br>
-${car2.engine}
-</div>
-
-<div class="spec">
-<b>POWER</b>
-${car1.power}
-<br><br>
-${car2.power}
-</div>
-
-<div class="spec">
-<b>0-100 KM/H</b>
-${car1.zero}
-<br><br>
-${car2.zero}
-</div>
-
-<div class="spec">
-<b>TOP SPEED</b>
-${car1.top}
-<br><br>
-${car2.top}
-</div>
-
-<div class="spec">
-<b>PRICE</b>
-${car1.price}
-<br><br>
-${car2.price}
-</div>
-
-</div>
-
-</div>
-
-</div>
-`;
-
-}
-
-
-/* ENTER KEY */
-
-document
-.getElementById("search")
-.addEventListener(
-"keypress",
-function(event){
+document.getElementById("searchInput")
+.addEventListener("keydown",function(event){
 
 if(event.key==="Enter"){
 
@@ -1227,13 +1153,9 @@ searchCar();
 });
 
 
-/* START */
-
-showCategory("all");
-
+displayCars(cars);
 
 </script>
 
 </body>
 </html>
-
